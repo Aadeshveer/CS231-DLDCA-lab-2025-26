@@ -1,0 +1,12 @@
+Bugs in implementation 1:
+line 7, shiftReg should be defined a register type not wire as we cannot use wire as an l-value to store some data. They need a continous assignment.
+
+Bugs in implementation 2:
+line 33, Incorrect shifting logic, direction needs to be reversed. Thus the din must be last register assignment and 2:0 of previous register values must be assigned first.
+
+Bugs in implementation 3:
+line 43, shiftReg type should be wire not register as registers cannont be driven by continous assignments.
+line 47, this code should only run when a clock cycle changes and so must be enclosed in procedural block. Otherwise the previous assignments are not held owing to continous assignment.
+
+Bugs in implementation 4:
+line 62, the assignment should be blocking as the new shiftReg assignment should be used in line 64
